@@ -9,18 +9,43 @@
       content="Informativa sulla privacy dell'estensione LinkeMap: quali dati tratta, dove restano, a chi vengono inviati."
     />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="stile.css" />
+    <script>
+      // Tema salvato dal sito di Matteo Filippini (stessa chiave), applicato prima del disegno.
+      try {
+        const t = localStorage.getItem('theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch {
+        /* storage non disponibile */
+      }
+    </script>
   </head>
   <body>
     <header class="testata">
       <div class="larghezza testata-riga">
-        <a class="marchio" href="./">
-          <img src="icon.svg" alt="" width="32" height="32" />
-          <span>LinkeMap</span>
-        </a>
+        <div class="marchio-sx">
+          <a class="tutti-progetti" href="https://mattemn97.github.io/"
+            >← <span class="lungo">Tutti i progetti</span></a
+          >
+          <span class="sep">/</span>
+          <a class="marchio" href="./">
+            <img src="icon.svg" alt="" width="32" height="32" />
+            <span>LinkeMap</span>
+          </a>
+        </div>
         <nav aria-label="Sezioni">
           <a href="./">Home</a>
           <a class="nav-github" href="https://github.com/Mattemn97/linkedin-map-4chrome">GitHub</a>
+          <button class="tema" id="tema" type="button" aria-label="Cambia tema">
+            <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+          </button>
         </nav>
       </div>
     </header>
@@ -156,5 +181,6 @@
         <p><a href="./">Torna alla home</a></p>
       </div>
     </footer>
+    <script src="sito.js" defer></script>
   </body>
 </html>
