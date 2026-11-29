@@ -1,8 +1,20 @@
 # Pubblica il sito di presentazione (pagine di site/ più la demo della mappa) su GitHub Pages.
-# Solo a mano: Actions > Sito > Run workflow. Nessun test in CI, come scritto in AGENTS.md.
+# Parte da solo a ogni push su main che tocca i file del sito, oppure a mano (Actions > Sito > Run workflow). Nessun test in CI, come scritto in AGENTS.md.
 name: Sito
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'build-site.sh'
+      - '.github/workflows/sito.yml'
+      - 'map.html'
+      - 'map.css'
+      - 'map.js'
+      - 'geo.js'
+      - 'lib/**'
+      - 'icons/**'
   workflow_dispatch:
 
 permissions:
@@ -12,7 +24,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   pubblica:
