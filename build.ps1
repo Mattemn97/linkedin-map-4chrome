@@ -1,6 +1,8 @@
 # Crea i pacchetti di rilascio in dist/:
 #   LinkeMap-<versione>-test.zip   cartella LinkeMap-<versione>/ + LEGGIMI.txt, da mandare ai tester
 #   LinkeMap-<versione>-store.zip  manifest.json alla radice, da caricare sul Chrome Web Store
+#   LinkeMap/                      cartella da caricare in chrome://extensions come non pacchettizzata
+#                                  (la radice del repo no: Chrome rifiuta nomi come _site)
 # Uso: powershell -ExecutionPolicy Bypass -File build.ps1   (su macOS/Linux: sh build.sh)
 
 $ErrorActionPreference = 'Stop'
@@ -53,5 +55,14 @@ $storeZip = Join-Path $dist "LinkeMap-$version-store.zip"
 New-Zip $testZip $testEntries
 New-Zip $storeZip $storeEntries
 
+$unpacked = Join-Path $dist 'LinkeMap'
+if (Test-Path $unpacked) { Remove-Item -Recurse -Force $unpacked }
+foreach ($f in $files) {
+  $dest = Join-Path $unpacked $f
+  New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
+  Copy-Item (Join-Path $root $f) $dest
+}
+
 Write-Host "Versione $version - $($files.Count) file"
 Get-Item $testZip, $storeZip | ForEach-Object { '{0}  ({1:N0} KB)' -f $_.FullName, ($_.Length / 1KB) }
+Write-Host "Cartella da caricare in Chrome: $unpacked"

@@ -2,6 +2,8 @@
 # Crea i pacchetti di rilascio in dist/ (stesso risultato di build.ps1, per macOS e Linux):
 #   LinkeMap-<versione>-test.zip   cartella LinkeMap-<versione>/ + LEGGIMI.txt, da mandare ai tester
 #   LinkeMap-<versione>-store.zip  manifest.json alla radice, da caricare sul Chrome Web Store
+#   LinkeMap/                      cartella da caricare in chrome://extensions come non pacchettizzata
+#                                  (la radice del repo no: Chrome rifiuta nomi come _site)
 # Uso: sh build.sh    (richiede zip)
 set -eu
 cd "$(dirname "$0")"
@@ -24,5 +26,10 @@ rm -f "dist/$folder-test.zip" "dist/$folder-store.zip"
 (cd "$tmp" && zip -qr -X "$OLDPWD/dist/$folder-test.zip" "$folder")
 (cd "$tmp/$folder" && zip -qr -X "$OLDPWD/dist/$folder-store.zip" . -x LEGGIMI.txt)
 
+rm -rf dist/LinkeMap
+cp -R "$tmp/$folder" dist/LinkeMap
+rm -f dist/LinkeMap/LEGGIMI.txt
+
 echo "Versione $version"
 ls -l "dist/$folder-test.zip" "dist/$folder-store.zip"
+echo "Cartella da caricare in Chrome: $(pwd)/dist/LinkeMap"

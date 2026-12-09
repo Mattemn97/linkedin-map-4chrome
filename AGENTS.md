@@ -16,8 +16,9 @@ Tracer Bullet (ogni funzione costruita da capo a fondo, piccola ma completa). Wo
 ## Commands
 
 ```bash
-# Install / dev: chrome://extensions, Modalità sviluppatore, "Carica estensione non pacchettizzata" su questa cartella.
-# Dopo ogni modifica premi ↻ sulla scheda dell'estensione.
+# Install / dev: esegui la build, poi chrome://extensions, Modalità sviluppatore,
+# "Carica estensione non pacchettizzata" su dist/LinkeMap/ (la radice non va se esiste _site/).
+# Dopo ogni modifica rifai la build e premi ↻ sulla scheda dell'estensione.
 
 # Build (pacchetti di rilascio in dist/, prima aumenta "version" in manifest.json)
 powershell -ExecutionPolicy Bypass -File build.ps1   # Windows

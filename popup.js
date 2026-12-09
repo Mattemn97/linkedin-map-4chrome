@@ -1,4 +1,4 @@
-import { isJobSearchUrl, isAiJobSearchUrl, classicSearchUrl } from './search.js';
+import { isJobSearchUrl, isAiJobSearchUrl } from './search.js';
 
 const $ = id => document.getElementById(id);
 
@@ -8,8 +8,8 @@ async function init() {
   [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const onSearch = isJobSearchUrl(activeTab?.url);
   const onAi = isAiJobSearchUrl(activeTab?.url);
-  $('search').hidden = !onSearch;
-  $('ai-search').hidden = !onAi;
+  $('search').hidden = !onSearch && !onAi;
+  $('ai-note').hidden = !onAi;
   $('not-search').hidden = onSearch || onAi;
 
   const { jobs = {}, importState = null } = await chrome.storage.local.get(['jobs', 'importState']);
@@ -45,11 +45,6 @@ function renderImport(s) {
 $('import').addEventListener('click', () => {
   $('import').disabled = true;
   chrome.runtime.sendMessage({ type: 'import', tabId: activeTab.id, url: activeTab.url });
-});
-
-$('open-classic').addEventListener('click', async () => {
-  await chrome.tabs.update(activeTab.id, { url: classicSearchUrl(activeTab.url) });
-  window.close();
 });
 
 $('open-map').addEventListener('click', async () => {

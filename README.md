@@ -40,8 +40,8 @@ estrailo e segui `LEGGIMI.txt`.
 ## Uso
 
 1. Apri `https://www.linkedin.com/jobs/search/` da collegato e imposta parole chiave, località e filtri.
-   **Usa la ricerca classica**: se è attiva la ricerca con AI di LinkedIn (indirizzo diverso da `/jobs/search/`),
-   il popup te lo segnala e ti offre un pulsante per riaprire la ricerca in modalità classica.
+   Va bene anche la ricerca con AI di LinkedIn (`/jobs/search-results/`): LinkeMap importa le offerte
+   che corrispondono alle parole chiave dell'indirizzo, località compresa se l'hai scritta.
 2. Con quella scheda in primo piano clicca l'icona di LinkeMap e premi **«Importa le offerte di questa ricerca»**.
    L'estensione scarica 25 offerte ogni 1,5 secondi (massimo 1000).
 3. Premi **«Apri la mappa»**. Le offerte compaiono subito nella lista; i segnaposto arrivano man mano
@@ -77,7 +77,6 @@ I file inclusi sono elencati in `build-files.txt`. Le icone in `icons/` sono gen
 
 - **«LinkedIn ha rifiutato la richiesta (401/403)»**: ricarica la scheda di LinkedIn e verifica di essere collegato.
 - **«Richiesta non accettata (400)»**: LinkedIn ha probabilmente cambiato l'API; serve un nuovo log HAR per aggiornare `search.js`/`parser.js`.
-- **«Questa è la ricerca con AI di LinkedIn»**: premi «Apri questa ricerca in modalità classica» e importa da lì.
 - **«Filtri non supportati e ignorati: f_…»**: quei filtri dell'URL non vengono applicati, quindi l'importazione restituisce più risultati del previsto.
 - **Offerta in lista ma non sulla mappa**: la località non è stata trovata da Nominatim (la riga appare sbiadita).
 - **Tempi in auto che non arrivano**: il server pubblico OSRM a volte è lento o limitato; riprova tra poco.

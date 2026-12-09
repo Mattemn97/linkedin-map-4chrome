@@ -5,6 +5,12 @@ versioni [Semantic Versioning](https://semver.org/lang/it/).
 
 ## [Non rilasciato]
 
+## [0.6.0] - 2026-12-09
+
+### Aggiunto
+- **Importazione dalla ricerca con AI** (`/jobs/search-results/`): LinkedIn non offre più la ricerca classica, quindi le parole chiave (e gli eventuali filtri `f_*`) dell'indirizzo vengono tradotte nella stessa API della ricerca classica. Rimosso il pulsante «Apri questa ricerca in modalità classica».
+- `build.ps1` e `build.sh` creano anche `dist/LinkeMap/`, la cartella da caricare come estensione non pacchettizzata: la radice del repository non si carica se contiene `_site/` (Chrome rifiuta i nomi che iniziano con `_`).
+
 ## [0.5.0] - 2026-10-29
 
 ### Aggiunto
@@ -47,6 +53,7 @@ versioni [Semantic Versioning](https://semver.org/lang/it/).
 
 - Prima versione pubblica: importazione delle ricerche LinkedIn Jobs, mappa con cluster, lista filtrabile, esportazione CSV.
 
-[Non rilasciato]: https://github.com/Mattemn97/linkedin-map-4chrome/compare/v0.5.0...HEAD
+[Non rilasciato]: https://github.com/Mattemn97/linkedin-map-4chrome/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Mattemn97/linkedin-map-4chrome/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Mattemn97/linkedin-map-4chrome/releases/tag/v0.5.0
 [0.4.0]: https://github.com/Mattemn97/linkedin-map-4chrome/releases/tag/v0.4.0

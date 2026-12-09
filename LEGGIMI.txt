@@ -33,8 +33,7 @@ COME SI USA
 
 1. Vai su https://www.linkedin.com/jobs/search/ (devi aver fatto l'accesso).
 2. Cerca come fai di solito: parole chiave, località, filtri.
-   Usa la ricerca CLASSICA, non quella con l'AI di LinkedIn: se è attiva,
-   LinkeMap te lo dice e ti offre un pulsante per tornare alla classica.
+   Va bene sia la ricerca classica sia quella con l'AI di LinkedIn.
 3. Con quella pagina aperta, clicca l'icona di LinkeMap.
 4. Premi "Importa le offerte di questa ricerca".
    Scarica 25 offerte ogni 1,5 secondi (massimo 1000): per 300 offerte

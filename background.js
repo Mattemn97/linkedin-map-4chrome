@@ -3,7 +3,7 @@ import { geocodeKey, geocode, GEOCACHE_KEY } from './geo.js';
 import {
   buildSearchQuery,
   buildApiUrl,
-  isJobSearchUrl,
+  isImportableSearchUrl,
   DEFAULT_DECORATION,
   PAGE_SIZE,
   MAX_RESULTS,
@@ -89,10 +89,10 @@ async function runImport(tabId, pageUrl) {
   const save = () => chrome.storage.local.set({ importState: { ...state } });
 
   try {
-    if (!isJobSearchUrl(pageUrl))
-      throw new Error(
-        'La scheda attiva non è una ricerca classica di LinkedIn Jobs (linkedin.com/jobs/search/).',
-      );
+    if (!isImportableSearchUrl(pageUrl))
+      throw new Error('La scheda attiva non è una ricerca di LinkedIn Jobs (linkedin.com/jobs/search…).');
+    if (!new URL(pageUrl).searchParams.get('keywords')?.trim() && !new URL(pageUrl).searchParams.get('geoId'))
+      throw new Error('La ricerca non ha parole chiave: scrivi cosa cerchi e riprova.');
 
     const cookie = await chrome.cookies.get({ url: 'https://www.linkedin.com', name: 'JSESSIONID' });
     if (!cookie) throw new Error('Non risulti collegato a LinkedIn: accedi e ricarica la pagina.');

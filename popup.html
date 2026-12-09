@@ -16,42 +16,19 @@
           <a href="https://www.linkedin.com/jobs/search/" target="_blank">linkedin.com/jobs/search</a> (devi
           essere collegato).
         </li>
-        <li>
-          Usa la <strong>ricerca classica</strong>: se vedi la casella di ricerca con l'AI di LinkedIn,
-          disattivala.
-        </li>
+        <li>Va bene sia la ricerca classica sia quella con AI.</li>
         <li>Imposta parole chiave, località e filtri.</li>
         <li>Con quella scheda in primo piano, clicca di nuovo l'icona di LinkeMap.</li>
       </ol>
-    </section>
-
-    <section id="ai-search" hidden>
-      <p class="warn">
-        <strong>Questa è la ricerca con AI di LinkedIn.</strong> LinkeMap legge solo la ricerca classica.
-      </p>
-      <ol>
-        <li>
-          Disattiva la ricerca con AI (l'interruttore o il link «ricerca classica» vicino alla casella di
-          ricerca), oppure premi il pulsante qui sotto.
-        </li>
-        <li>
-          Controlla che l'indirizzo inizi con <code>linkedin.com/jobs/search/</code> e che filtri e località
-          siano quelli giusti.
-        </li>
-        <li>Riapri LinkeMap e premi «Importa».</li>
-      </ol>
-      <button id="open-classic" type="button" class="primary">
-        Apri questa ricerca in modalità classica
-      </button>
     </section>
 
     <section id="search" hidden>
       <p>Ricerca LinkedIn rilevata nella scheda attiva.</p>
       <button id="import" type="button" class="primary">Importa le offerte di questa ricerca</button>
       <p class="note">Scarica tutte le pagine dei risultati (max 1000), una ogni 1,5 secondi.</p>
-      <p class="note">
-        Usa la ricerca classica, non quella con AI: i filtri che vedi nella pagina sono quelli che verranno
-        importati.
+      <p id="ai-note" class="note" hidden>
+        Ricerca con AI: LinkeMap importa le offerte che corrispondono alle parole chiave dell'indirizzo
+        (località compresa, se l'hai scritta). L'elenco può differire un po' da quello mostrato da LinkedIn.
       </p>
     </section>
 

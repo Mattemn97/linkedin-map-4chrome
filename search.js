@@ -36,13 +36,16 @@ export function isJobSearchUrl(url) {
   return onLinkedIn(u) && /^\/jobs\/search\/?$/.test(u.pathname);
 }
 
-// Ricerca con AI di LinkedIn (es. /jobs/search-results/): altro indirizzo, altra API.
+// Ricerca con AI di LinkedIn (es. /jobs/search-results/?keywords=...): la pagina usa un'altra API,
+// ma le sue parole chiave (ed eventuali filtri f_*) si traducono nella stessa chiamata della classica.
 export function isAiJobSearchUrl(url) {
   const u = parseUrl(url);
   return onLinkedIn(u) && u.pathname.startsWith('/jobs/search') && !isJobSearchUrl(url);
 }
 
-// La stessa ricerca riaperta in modalità classica, tenendo i parametri che la classica capisce.
+export const isImportableSearchUrl = url => isJobSearchUrl(url) || isAiJobSearchUrl(url);
+
+// La stessa ricerca in modalità classica, tenendo solo i parametri che la classica capisce.
 export function classicSearchUrl(url) {
   const src = parseUrl(url)?.searchParams ?? new URLSearchParams();
   const out = new URLSearchParams();
@@ -61,7 +64,9 @@ const list = values => `List(${values.map(enc).join(',')})`;
 // Ritorna { query, ignored } dove query è il valore Rest.li del parametro "query"
 // e ignored elenca i filtri dell'URL che non sappiamo tradurre.
 export function buildSearchQuery(pageUrl) {
-  const params = new URL(pageUrl).searchParams;
+  // La ricerca con AI ha parametri suoi (origin, currentJobId...): si tengono solo quelli classici.
+  const url = isAiJobSearchUrl(pageUrl) ? classicSearchUrl(pageUrl) : pageUrl;
+  const params = new URL(url).searchParams;
   const parts = [`origin:${enc(params.get('origin') || 'JOB_SEARCH_PAGE_JOB_FILTER')}`];
   const ignored = [];
 
